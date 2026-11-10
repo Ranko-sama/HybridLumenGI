@@ -639,6 +639,7 @@ void CSFilter(uint3 id:SV_DispatchThreadID)
     float3 rho=_HLGI_Material.Load(int3(pixel,0)).rgb;
     float sigma=HLGILuminanceFilterSigma(moments);
     bool shortHistory=all(isfinite(moments)) && isfinite(sigma) && moments.z>0 && moments.z<4;
+    float planeTolerance = max(_HLGI_DepthThreshold, 0.001);
     float3 sum=center.rgb*4; float weight=4;
     [unroll] for(int y=-1;y<=1;y++) [unroll] for(int x=-1;x<=1;x++)
     {
@@ -649,13 +650,15 @@ void CSFilter(uint3 id:SV_DispatchThreadID)
         if(!HLGIDecodeScreenGeometry(ng,neighborShadingNormal,neighborGeometricNormal,neighborHasGeometry) || !neighborHasGeometry) continue;
         if(dot(neighborGeometricNormal,geometricNormal)<0.85) continue;
         float3 qp=WorldPosition(HLGIGiSampleUv((uint2)q,(uint2)_HLGI_Size.xy,(uint2)_HLGI_FullSize.xy),ng.w,_HLGI_InvVP);
+        // Keep the stored estimate on its own surface before the final upsample reads it.
+        float planeDistance = max(abs(dot(qp-p,geometricNormal)),abs(dot(qp-p,neighborGeometricNormal)));
+        if (!isfinite(planeDistance) || planeDistance > planeTolerance) continue;
         float4 sampleGI=_HLGI_Input.Load(int3(q,0));
         if(!HLGIHasRadianceMeasurement(sampleGI)) continue;
         float4 neighborMoments=_HLGI_Moments.Load(int3(q,0));
         if(HLGIIsPendingLightingHistory(neighborMoments.z)) continue;
         float3 qrho=_HLGI_Material.Load(int3(q,0)).rgb;
         float normalWeight=pow(saturate(dot(shadingNormal,neighborShadingNormal)),32);
-        float planeDistance=max(abs(dot(qp-p,geometricNormal)),abs(dot(qp-p,neighborGeometricNormal)));
         float pairSigma=sigma;
         if(shortHistory && all(isfinite(neighborMoments)) && neighborMoments.z>0 && neighborMoments.z<4)
         {
@@ -666,7 +669,7 @@ void CSFilter(uint3 id:SV_DispatchThreadID)
             float neighborSigma=HLGILuminanceFilterSigma(neighborMoments);
             if(isfinite(neighborSigma))pairSigma=0.5*sigma+0.5*neighborSigma;
         }
-        float w=exp(-planeDistance/max(_HLGI_DepthThreshold,0.001)-length(qrho-rho)*8-
+        float w=exp(-planeDistance/planeTolerance-length(qrho-rho)*8-
             abs(LuminanceGI(sampleGI.rgb)-LuminanceGI(center.rgb))/pairSigma)*normalWeight;
         w*= (x==0?2:1)*(y==0?2:1);
         sum+=sampleGI.rgb*w; weight+=w;
