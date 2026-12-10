@@ -7,9 +7,9 @@
 | 状态 | 源码与可用成果 |
 | --- | --- |
 | 公开 Release262 | `release262-demo` 指向产品提交 `7a17440fc0574b25b03e8613279a31071642467f`。Windows 演示从同版可编辑工程包的独立解压目录构建。公开主线在产品提交之后补有交付记录和本文。 [发布页](https://github.com/Ranko-sama/HybridLumenGI/releases/tag/release262-demo) · [同源交付记录](../LocalComparison/Review/automatic-hlod-page-admission-333/delivery.json) |
-| 本地 Release263 候选 | 本地分支 `codex/release263-local` 指向 `75bfb271d7fe80f57a07ee8edeba4201ba08705e`。固定 3 cm 双层的 DX12 对照中，后层滤波值与最终合成的绿色值均由 `0.000967503` 归零，置信度保持为 `1`，同平面控制逐值一致。普通 Win64 构建已成功，报告记录 `0` 错误、`6` 警告。公开打包与发布步骤待办。 |
+| Release263 候选 | 源码备份分支 `codex/release263-local` 指向 `75bfb271d7fe80f57a07ee8edeba4201ba08705e`。固定 3 cm 双层的 DX12 对照中，后层滤波值与最终合成的绿色值均由 `0.000967503` 归零，置信度保持为 `1`，同平面控制逐值一致。普通 Win64 构建已成功，报告记录 `0` 错误、`6` 警告。[GitHub 备份分支](https://github.com/Ranko-sama/HybridLumenGI/tree/codex/release263-local) |
 
-Release263 的文件可在原开发机查阅。用 `git show codex/release263-local:LocalComparison/Review/spatial-layer-filter-334/result.md` 查看候选对照，原始读回在同目录的 `result.json`。
+Release263 的工程 ZIP、Player 与构建记录保存在原开发机。候选对照和原始读回位于备份分支的 `LocalComparison/Review/spatial-layer-filter-334/`。
 
 | 本地成果 | 路径 |
 | --- | --- |
