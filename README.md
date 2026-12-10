@@ -16,6 +16,8 @@
 
 HybridLumenGI 以网格距离场和表面材质描述场景，在世界空间累积间接光，再通过时域重建与空间滤波输出到 URP 相机。它关注视锥外的颜色反弹、光照变化后的响应，以及动态几何与分页资源之间的一致性。
 
+**项目已于 2026-12-10 暂停开发。** 复现方式、源码基线、已有验证与待验收事项见 [开发交接](Documentation/DeveloperHandoff.md)。
+
 **当前交付为 Release262。** 半分辨率 GI 合成在遮挡显露边缘排除超过平面容差的样点。默认自动流式 HLOD 的完整细节组共同取得页准入，额度受限时可以完整接替一组并保留另一组粗根。Windows 演示与可编辑 Unity 工程使用同版源码。软件 GI 的 25 ms 时间预算仍待达标。[固定边缘 DX12 对照](LocalComparison/Review/composite-layer-edge-332/result.md) · [双组页准入对照](LocalComparison/Review/automatic-hlod-page-admission-333/result.md) · [软件固定近景成本](LocalComparison/Review/software-paired-bounds-329/result.md)
 
 ## 开始体验
